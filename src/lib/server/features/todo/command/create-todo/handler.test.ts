@@ -21,6 +21,13 @@ describe("createTodo", () => {
     expect(todo.id).toBeDefined();
   });
 
+  it("200文字のタイトルを作成できる", async () => {
+    Container.override("TodoRepository", new TodoRepositoryMock());
+
+    const title = "a".repeat(200);
+    await expect(createTodo("user-1", title)).resolves.toMatchObject({ title });
+  });
+
   it("201文字のタイトルを拒否する", async () => {
     Container.override("TodoRepository", new TodoRepositoryMock());
 
