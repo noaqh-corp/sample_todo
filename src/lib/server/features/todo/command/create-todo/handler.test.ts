@@ -21,6 +21,12 @@ describe("createTodo", () => {
     expect(todo.id).toBeDefined();
   });
 
+  it("201文字のタイトルを拒否する", async () => {
+    Container.override("TodoRepository", new TodoRepositoryMock());
+
+    await expect(createTodo("user-1", "a".repeat(201))).rejects.toThrow();
+  });
+
   it("タイトルが空の場合はエラーがthrowされる", async () => {
     Container.override("TodoRepository", new TodoRepositoryMock());
 
