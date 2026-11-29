@@ -5,11 +5,16 @@ export async function createTodo(
   userId: string,
   title: string
 ): Promise<Todo> {
-  if (!title || title.trim() === "") {
+  const trimmedTitle = title?.trim();
+  if (!trimmedTitle) {
     throw new Error("タイトルは必須です");
   }
 
+  if (trimmedTitle.length > 200) {
+    throw new Error("タイトルは200文字以内にしてください");
+  }
+
   const repository = Container.getTodoRepository();
-  return await repository.create(userId, title.trim());
+  return await repository.create(userId, trimmedTitle);
 }
 
